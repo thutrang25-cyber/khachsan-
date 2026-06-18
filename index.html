@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seoul Hotel Booking</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f4f6f9;
+}
+
+header{
+background:#0d47a1;
+color:white;
+text-align:center;
+padding:30px;
+}
+
+.hero{
+text-align:center;
+padding:40px;
+background:white;
+}
+
+.rooms{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+padding:20px;
+}
+
+.room{
+background:white;
+width:300px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+overflow:hidden;
+}
+
+.room img{
+width:100%;
+height:200px;
+object-fit:cover;
+}
+
+.room h3{
+text-align:center;
+}
+
+.room p{
+text-align:center;
+color:red;
+font-weight:bold;
+}
+
+.booking{
+width:90%;
+max-width:700px;
+margin:30px auto;
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+input,
+select{
+width:100%;
+padding:12px;
+margin:10px 0;
+}
+
+button{
+width:100%;
+padding:15px;
+background:#0d47a1;
+color:white;
+border:none;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#1565c0;
+}
+
+#total{
+font-size:20px;
+color:red;
+font-weight:bold;
+}
+
+#invoice{
+margin-top:20px;
+background:#eef3ff;
+padding:15px;
+border-radius:10px;
+}
+
+footer{
+text-align:center;
+background:#222;
+color:white;
+padding:20px;
+margin-top:30px;
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>🏨 SEOUL HOTEL</h1>
+<p>Luxury Hotel Booking System</p>
+</header>
+
+<section class="hero">
+<h2>Chào mừng đến Seoul Hotel</h2>
+<p>Đặt phòng nhanh chóng và dễ dàng</p>
+</section>
+
+<section class="rooms">
+
+<div class="room">
+<img src="https://images.unsplash.com/photo-1566073771259-6a8506099945">
+<h3>Phòng Đơn</h3>
+<p>500.000 VNĐ / đêm</p>
+</div>
+
+<div class="room">
+<img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461">
+<h3>Phòng Đôi</h3>
+<p>800.000 VNĐ / đêm</p>
+</div>
+
+<div class="room">
+<img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b">
+<h3>Phòng VIP</h3>
+<p>1.500.000 VNĐ / đêm</p>
+</div>
+
+</section>
+
+<section class="booking">
+
+<h2>📋 Đặt Phòng</h2>
+
+<input type="text" id="name" placeholder="Họ và tên">
+
+<input type="tel" id="phone" placeholder="Số điện thoại">
+
+<select id="room" onchange="calculatePrice()">
+<option value="500000">Phòng Đơn</option>
+<option value="800000">Phòng Đôi</option>
+<option value="1500000">Phòng VIP</option>
+</select>
+
+<label>Ngày nhận phòng</label>
+<input type="date" id="checkin" onchange="calculatePrice()">
+
+<label>Ngày trả phòng</label>
+<input type="date" id="checkout" onchange="calculatePrice()">
+
+<h3 id="nights">Số đêm: 0</h3>
+<h3 id="total">Tổng tiền: 0 VNĐ</h3>
+
+<button onclick="bookRoom()">
+Đặt Phòng
+</button>
+
+<div id="invoice"></div>
+
+</section>
+
+<footer>
+© 2026 Seoul Hotel
+</footer>
+
+<script>
+
+function calculatePrice(){
+
+let roomPrice =
+parseInt(document.getElementById("room").value);
+
+let checkin =
+new Date(document.getElementById("checkin").value);
+
+let checkout =
+new Date(document.getElementById("checkout").value);
+
+if(
+!document.getElementById("checkin").value ||
+!document.getElementById("checkout").value
+){
+return;
+}
+
+let nights =
+(checkout-checkin)/(1000*60*60*24);
+
+if(nights<=0){
+document.getElementById("total").innerHTML=
+"Tổng tiền: 0 VNĐ";
+return;
+}
+
+let total =
+nights*roomPrice;
+
+document.getElementById("nights").innerHTML=
+"Số đêm: "+nights;
+
+document.getElementById("total").innerHTML=
+"Tổng tiền: "+
+total.toLocaleString()+
+" VNĐ";
+
+}
+
+function bookRoom(){
+
+let name =
+document.getElementById("name").value;
+
+let phone =
+document.getElementById("phone").value;
+
+let room =
+document.getElementById("room");
+
+let roomName =
+room.options[room.selectedIndex].text;
+
+let roomPrice =
+parseInt(room.value);
+
+let checkin =
+document.getElementById("checkin").value;
+
+let checkout =
+document.getElementById("checkout").value;
+
+if(
+name=="" ||
+phone=="" ||
+checkin=="" ||
+checkout==""
+){
+alert("Vui lòng nhập đầy đủ thông tin");
+return;
+}
+
+let nights =
+(new Date(checkout)-new Date(checkin))
+/
+(1000*60*60*24);
+
+let total =
+nights*roomPrice;
+
+document.getElementById("invoice").innerHTML=
+
+"<h2>✅ HÓA ĐƠN ĐẶT PHÒNG</h2>"+
+"<p><b>Khách hàng:</b> "+name+"</p>"+
+"<p><b>SĐT:</b> "+phone+"</p>"+
+"<p><b>Loại phòng:</b> "+roomName+"</p>"+
+"<p><b>Ngày nhận:</b> "+checkin+"</p>"+
+"<p><b>Ngày trả:</b> "+checkout+"</p>"+
+"<p><b>Số đêm:</b> "+nights+"</p>"+
+"<p><b>Tổng tiền:</b> "+
+total.toLocaleString()+
+" VNĐ</p>";
+
+}
+
+</script>
+
+</body>
+</html>
